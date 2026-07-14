@@ -43,7 +43,8 @@ def run(ctx: Any) -> str:
     result += f"Project: `{os.path.basename(cwd)}`\n"
     result += f"Current: {current_phase}\n"
     result += f"Progress: {completed}/{total} phases complete\n"
-    result += f"Locked: {"🔒 Yes" if locked else "🔓 No"}\n"
+    lock_label = "🔒 Yes" if locked else "🔓 No"
+    result += f"Locked: {lock_label}\n"
 
     if locked:
         result += f"\nExecuting Phase {state.get_current_phase()}..."
